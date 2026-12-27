@@ -20,7 +20,33 @@ function repartir(total) {
 }
 
 function bpmAleatorio() {
-  return 60 + Math.floor(Math.random() * 41);
+  const [min, max] = Math.random() < .6 ? [60, 120] : [25, 500];
+  return min + Math.floor(Math.random() * (max - min + 1));
+}
+
+function serieAleatoria(cantidad) {
+  const serie = new Set();
+  while (serie.size < cantidad) serie.add(bpmAleatorio());
+  const normales = [...serie].filter(bpm => bpm >= 60 && bpm <= 120).length / cantidad;
+  return normales >= .5 && normales <= .75 ? [...serie] : serieAleatoria(cantidad);
+}
+
+function ritmo(serie, latidos) {
+  const tramos = serie.map(bpm => ({ bpm, n: serie.length > 1 ? Math.max(1, Math.round(bpm / 6)) : latidos }));
+  const rapido = tramos.reduce((a, b) => b.bpm > a.bpm ? b : a);
+  const sobra = tramos.reduce((s, t) => s + t.n, 0) % latidos;
+  if (sobra) rapido.n += latidos - sobra;
+  let inicio = 0, previos = 0;
+  for (const t of tramos) {
+    Object.assign(t, { inicio, previos });
+    inicio += t.n * 60 / t.bpm;
+    previos += t.n;
+  }
+  return { tramos, total: inicio, latidos: previos };
+}
+
+function animar(atributo, total, puntos, extra = "") {
+  return `<animate attributeName="${atributo}" dur="${total.toFixed(4)}s" repeatCount="indefinite" keyTimes="${puntos.map(p => +(p[0] / total).toFixed(6)).join(";")}" values="${puntos.map(p => p[1]).join(";")}"${extra}/>`;
 }
 
 function trazo(latidos, y, escala) {
@@ -31,26 +57,30 @@ function trazo(latidos, y, escala) {
   return d;
 }
 
-function desfase(bpm, escala) {
+function fasePico(escala) {
   let previo = [0, 0], total = 0, pico = 0;
   for (const punto of LATIDO) {
     total += Math.hypot(punto[0] - previo[0], (punto[1] - previo[1]) * escala);
     if (punto[1] === -78) pico = total;
     previo = punto;
   }
-  return +((pico / total - 1.12) * 60 / bpm).toFixed(3);
+  return pico / total;
 }
 
-function ecg(bpm, latidos, y, escala) {
+function desfase(bpm, escala) {
+  return +((fasePico(escala) - 1.12) * 60 / bpm).toFixed(3);
+}
+
+function ecg(serie, latidos, y, escala) {
+  const r = ritmo(serie, latidos);
+  const avance = animar("stroke-dashoffset", r.total, [...r.tramos.map(t => [t.inicio, -t.previos * 1000 / latidos]), [r.total, -r.latidos * 1000 / latidos]]);
   const d = trazo(latidos, y, escala);
   const capa = (largo, grosor, opacidad, color = "url(#trazo)") =>
-    `<path class="luz" pathLength="1000" d="${d}" stroke="${color}" stroke-width="${grosor}" stroke-opacity="${opacidad}" stroke-dasharray="0 ${1000 - largo} ${largo} 0"/>`;
+    `<path class="luz" pathLength="1000" d="${d}" stroke="${color}" stroke-width="${grosor}" stroke-opacity="${opacidad}" stroke-dasharray="0 ${1000 - largo} ${largo} 0">${avance}</path>`;
   return `<defs>${degradado("trazo", 0, latidos * 240)}</defs>
 <style>
 .linea,.luz{fill:none;stroke-linejoin:round}
 .linea{stroke:url(#trazo);stroke-width:2;stroke-opacity:.2}
-.luz{animation:dibujar ${(latidos * 60 / bpm).toFixed(3)}s linear infinite}
-@keyframes dibujar{to{stroke-dashoffset:-1000}}
 @media (prefers-reduced-motion:reduce){.luz{display:none}.linea{stroke-opacity:1}}
 </style>
 <path class="linea" d="${d}"/>
@@ -152,7 +182,29 @@ text{font:600 22px "JetBrains Mono",Consolas,Menlo,monospace}
 `);
 }
 
-function banner(bpm) {
+function pulso(serie, latidos, escala) {
+  const r = ritmo(serie, latidos), pico = fasePico(escala);
+  const puntos = [[0, 1]];
+  for (const t of r.tramos) {
+    for (let i = 0; i < t.n; i++) {
+      for (const [fase, valor] of [[-.12, 1], [0, 1.28], [.12, 1.05], [.2, 1.15], [.33, 1]]) puntos.push([t.inicio + (i + pico + fase) * 60 / t.bpm, valor]);
+    }
+  }
+  puntos.push([r.total, 1]);
+  return `<animateTransform attributeName="transform" type="scale" dur="${r.total.toFixed(4)}s" repeatCount="indefinite" keyTimes="${puntos.map(p => +(p[0] / r.total).toFixed(6)).join(";")}" values="${puntos.map(p => p[1]).join(";")}"/>`;
+}
+
+function numeros(serie, latidos) {
+  const r = ritmo(serie, latidos);
+  return r.tramos.map((t, i) => {
+    const puntos = [[0, i ? 0 : 1]];
+    if (i) puntos.push([t.inicio, 1]);
+    if (i < r.tramos.length - 1) puntos.push([r.tramos[i + 1].inicio, 0]);
+    return `<text class="t${i ? " otro" : ""}" x="574" y="178" font-size="26" font-weight="700" fill="#FFF4D1" opacity="${i ? 0 : 1}">${t.bpm} bpm${animar("opacity", r.total, puntos, ' calcMode="discrete"')}</text>`;
+  }).join("\n");
+}
+
+function banner(serie) {
   return svg(1200, 300, `${fondo(1200, 300)}<defs>
 <radialGradient id="velo"><stop offset=".35" stop-color="#0D1117" stop-opacity=".8"/><stop offset="1" stop-color="#0D1117" stop-opacity="0"/></radialGradient>
 ${degradado("nombre", 163, 1037)}
@@ -160,24 +212,22 @@ ${degradado("nombre", 163, 1037)}
 <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1117" stop-opacity="0"/><stop offset=".4" stop-color="#0D1117" stop-opacity=".5"/></linearGradient>
 </defs>
 <style>
-.corazon{animation:latido ${(60 / bpm).toFixed(3)}s ease-out ${desfase(bpm, .6)}s infinite}
-@keyframes latido{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.28)}24%{transform:scale(1.05)}32%{transform:scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.corazon{animation:none}}
 .t{font-family:"JetBrains Mono",Consolas,Menlo,monospace}
+@media (prefers-reduced-motion:reduce){.pulso{transform:none}.t{opacity:1}.otro{display:none}}
 </style>
 <ellipse cx="600" cy="108" rx="560" ry="130" fill="url(#velo)"/>
 <rect y="180" width="1200" height="120" fill="url(#base)"/>
-${ecg(bpm, 5, 256, .6)}<text class="t" x="600" y="88" text-anchor="middle" font-size="46" font-weight="700" fill="url(#nombre)" filter="url(#glow)" aria-hidden="true">Neyra Valencia, Víctor Hugo Jesús</text>
+${ecg(serie, 5, 256, .6)}<text class="t" x="600" y="88" text-anchor="middle" font-size="46" font-weight="700" fill="url(#nombre)" filter="url(#glow)" aria-hidden="true">Neyra Valencia, Víctor Hugo Jesús</text>
 <text class="t" x="600" y="88" text-anchor="middle" font-size="46" font-weight="700" fill="#F4FFF5">Neyra Valencia, Víctor Hugo Jesús</text>
 <text class="t" x="600" y="126" text-anchor="middle" font-size="20" fill="#FFF4D1">Estudiante de Medicina · Universidad Científica del Sur</text>
-<g transform="translate(536 169) scale(1.75)">${corazon("corazon")}</g>
-<text class="t" x="574" y="178" font-size="26" font-weight="700" fill="#FFF4D1">${bpm} bpm</text>
+<g transform="translate(536 169) scale(1.75)"><g class="pulso">${corazon("corazon")}${pulso(serie, 5, .6)}</g></g>
+${numeros(serie, 5)}
 `);
 }
 
-function pie(bpm) {
+function pie(serie) {
   return svg(1200, 120, `${fondo(1200, 120)}<rect width="1200" height="120" fill="#0D1117" fill-opacity=".55"/>
-${ecg(bpm, 5, 76, .6)}`);
+${ecg(serie, 5, 76, .6)}`);
 }
 
-if (typeof module !== "undefined") module.exports = { bpmAleatorio, banner, pie, texto };
+if (typeof module !== "undefined") module.exports = { bpmAleatorio, serieAleatoria, ritmo, banner, pie, texto };
