@@ -11,6 +11,7 @@ let bpm = bpmDeVisita;
 let anchoDibujado = 0;
 let portadaVisible = true;
 let abierto = null;
+let empezada = false;
 let volumen = 1;
 let arrastrando = false;
 let cuadro = 0;
@@ -34,11 +35,34 @@ function dibujarCorazon(destino, nombre) {
   destino.innerHTML = corazon("roto", "-" + nombre);
 }
 
+function escribirBpm() {
+  const texto = String(bpm).replace(".", ",") + " bpm";
+  letreroBpm.textContent = texto;
+  const letreroTema = abierto && abierto.querySelector(".ritmo span");
+  if (letreroTema) letreroTema.textContent = texto;
+}
+
+function volverAlAzar() {
+  empezada = false;
+  bpm = bpmDeVisita;
+  pulsos = 0;
+  escribirBpm();
+  seguir();
+}
+
+function empezarCancion() {
+  if (!abierto || !abierto.pulso) return;
+  empezada = true;
+  bpm = abierto.pulso.bpm;
+  escribirBpm();
+  seguir();
+}
+
 function dibujarPortada() {
   anchoDibujado = innerWidth;
   lluviaPortada = crearLluvia(cascada, (lugar, i) => innerWidth <= 760 || lugar > .42 || Math.random() < .5);
   senalPortada = crearSenal(trazado, cuantosLatidos(), 130, 82, .8);
-  letreroBpm.textContent = String(bpm).replace(".", ",") + " bpm";
+  escribirBpm();
 }
 
 function dibujarTema(tema) {
@@ -46,7 +70,7 @@ function dibujarTema(tema) {
   lluviaTema = tema.pulso ? crearLluvia(tema.querySelector(".lluvia"), lugar => Math.random() < (lugar < .45 ? .35 : .7)) : null;
 }
 
-const conCancion = () => Boolean(abierto && abierto.pulso);
+const conCancion = () => Boolean(empezada && abierto && abierto.pulso);
 
 function fuerzaDelLatido() {
   const actual = Math.floor(pulsos), fase = pulsos - actual;
@@ -127,6 +151,9 @@ function usarReproductorDeDrive(tema) {
   marco.title = "Reproductor de " + tema.querySelector("h2").textContent;
   marco.allow = "autoplay";
   tema.pulso = null;
+  empezada = false;
+  bpm = bpmDeVisita;
+  escribirBpm();
   tema.classList.add("sin-ritmo");
   tema.classList.remove("sonando");
   tema.querySelector(".mando").replaceWith(marco);
@@ -153,7 +180,8 @@ function abrir(tema) {
   cerrar();
   const titulo = tema.querySelector("h2").textContent;
   tema.pulso = PULSOS[tema.id];
-  bpm = tema.pulso.bpm;
+  empezada = false;
+  bpm = bpmDeVisita;
   abierto = tema;
   tema.querySelector(".reproductor").innerHTML = `<div class="mando"><div class="ritmo"><svg class="pequeno" viewBox="-14 -14 28 28" aria-hidden="true"></svg><span>${String(bpm).replace(".", ",")} bpm</span></div><input class="avance" type="range" min="0" max="1" step="0.1" value="0" aria-label="Avance de ${titulo}"><span class="tiempo">Cargando</span><label class="volumen"><span>Volumen</span><input type="range" min="0" max="1" step="0.05" value="${volumen}" style="--p:${volumen * 100}%"></label></div><div class="opciones"><a href="${enDrive(tema, "view")}">Abrir en Google Drive</a><button type="button">Cerrar</button></div>`;
   dibujarCorazon(tema.querySelector(".pequeno"), tema.id);
@@ -175,10 +203,7 @@ function abrir(tema) {
   tema.querySelector(".opciones button").addEventListener("click", () => {
     conservarLugar(tema, () => {
       cerrar();
-      bpm = bpmDeVisita;
-      dibujarPortada();
-      pulsos = 0;
-      seguir();
+      volverAlAzar();
     });
     history.replaceState(null, "", location.pathname + location.search);
     tema.querySelector(".fila button").focus({ preventScroll: true });
@@ -187,7 +212,7 @@ function abrir(tema) {
   tema.classList.add("abierto");
   audio.src = `audio/${tema.id}.m4a`;
   audio.volume = volumen;
-  dibujarPortada();
+  escribirBpm();
   dibujarTema(tema);
   vigia.disconnect();
   vigia.observe(tema);
@@ -256,7 +281,9 @@ new IntersectionObserver(([entrada]) => {
   portadaVisible = entrada.isIntersecting;
 }).observe(portada);
 
-for (const aviso of ["playing", "pause", "waiting", "seeked", "ended"]) audio.addEventListener(aviso, seguir);
+for (const aviso of ["pause", "waiting", "seeked"]) audio.addEventListener(aviso, seguir);
+audio.addEventListener("playing", empezarCancion);
+audio.addEventListener("ended", volverAlAzar);
 for (const aviso of ["play", "pause", "ended"]) audio.addEventListener(aviso, pintarBoton);
 for (const aviso of ["timeupdate", "loadedmetadata", "seeked"]) audio.addEventListener(aviso, pintarTiempo);
 audio.addEventListener("error", () => {
