@@ -6,6 +6,8 @@ const CARACTERES = [..."心脈血命医学骨脳肺胎母子生体夜雨光音�
 const ESTRELLAS = [..."✦✧✦✧⋆✩✫✬✭✮✯✶✷✸✹✺⊹"];
 const PUNTOS = [..."·•∘○◦°˚"];
 const MENTA = "#98FFB0";
+const VELOCIDADES = [46, 64, 84];
+const DISTANCIA_CAMBIO = 50;
 const LIMA = "#CBFF61";
 const FRASES = ["Estudiante de Medicina", "Ginecología · Genética Médica · Traumatología", "Inglés B2 · TOEFL ITP", "Potencial de Aprendizaje y Rendimiento Elevados", "Multi Hobbies"];
 
@@ -90,25 +92,107 @@ ${capa(12, 4, 1, "#FFF4D1")}
 `;
 }
 
-function fondo(ancho, alto) {
+const ESTELAS = {
+  [MENTA]: ["#2E8258", MENTA, "#E6FFEC"],
+  [LIMA]: ["#6EA02D", LIMA, "#F0FFC8"]
+};
+
+function estela(color, i, n) {
+  const [oscuro, claro, punta] = ESTELAS[color];
+  const p = (i + 1) / n;
+  if (i === n - 1) return [punta, 1];
+  return p < .5 ? [oscuro, p * 1.8] : [mezclar(oscuro, claro, (p - .5) * 2), .88];
+}
+
+function mezclar(a, b, p) {
+  const canal = (c, i) => parseInt(c.slice(i, i + 2), 16);
+  return "#" + [1, 3, 5].map(i => Math.round(canal(a, i) + (canal(b, i) - canal(a, i)) * p).toString(16).padStart(2, "0")).join("");
+}
+
+function fluidez(bpm) {
+  return Math.min(1.75, Math.max(.75, (bpm / 90) ** .6));
+}
+
+function corriente(serie) {
+  const r = ritmo(serie, 5);
+  const total = serie.length > 1 ? r.total : 60;
+  const puntos = [[0, 0]];
+  let avance = 0;
+  r.tramos.forEach((tramo, i) => {
+    const fin = i < r.tramos.length - 1 ? r.tramos[i + 1].inicio : total;
+    avance += (fin - tramo.inicio) * fluidez(tramo.bpm);
+    puntos.push([fin, avance]);
+  });
+  const momento = a => {
+    const i = Math.max(1, puntos.findIndex(p => p[1] >= a - 1e-9));
+    const [t0, a0] = puntos[i - 1], [t1, a1] = puntos[i];
+    return (t0 + (a - a0) * (t1 - t0) / (a1 - a0)) / total;
+  };
+  return { total, avance, puntos, momento };
+}
+
+function caida(flujo, velocidad, recorrido) {
+  const vueltas = Math.max(1, Math.round(velocidad * flujo.avance / recorrido));
+  const fase = Math.random(), giro = a => fase + a / flujo.avance * vueltas;
+  const marcas = flujo.puntos.map(([, a]) => [a, giro(a) % 1]);
+  marcas[marcas.length - 1][1] = fase;
+  for (let k = 1; k <= vueltas; k++) {
+    const a = (k - fase) / vueltas * flujo.avance;
+    marcas.push([a, 1], [a, 0]);
+  }
+  marcas.sort((p, q) => p[0] - q[0] || q[1] - p[1]);
+  return `<animateTransform attributeName="transform" type="translate" dur="${flujo.total.toFixed(4)}s" repeatCount="indefinite" keyTimes="${marcas.map(m => +flujo.momento(m[0]).toFixed(5)).join(";")}" values="${marcas.map(m => "0 " + (m[1] * recorrido).toFixed(1)).join(";")}"/>`;
+}
+
+function cambios(flujo) {
+  let css = "";
+  VELOCIDADES.forEach((velocidad, c) => {
+    const total = Math.max(1, Math.round(velocidad * flujo.avance / DISTANCIA_CAMBIO / 3)) * 3;
+    for (let g = 0; g < 3; g++) {
+      for (let v = 0; v < 3; v++) {
+        const ver = [], ocultar = [];
+        (g && v === 2 || !g && !v ? ver : ocultar).push("0%");
+        for (let j = 0; j < total; j++) {
+          if (!g && !j) continue;
+          const lista = j % 3 === v ? ver : (j + 2) % 3 === v ? ocultar : null;
+          if (lista) lista.push(+(flujo.momento((j + g / 3) / total * flujo.avance) * 100).toFixed(3) + "%");
+        }
+        css += `@keyframes k${c}${g}${v}{${ver.join()}{visibility:visible}${ocultar.concat("100%").join()}{visibility:hidden}}\n.k${c}${g}${v}{animation-name:k${c}${g}${v}}\n`;
+      }
+    }
+  });
+  return css;
+}
+
+function fondo(ancho, alto, serie) {
+  const flujo = corriente(serie);
   const tam = 18, paso = 21;
   const colores = repartir(Math.ceil((ancho - 12) / 25));
   let columnas = "";
   for (let x = 12; x < ancho; x += 25) {
-    const n = Math.round(azar(6, 13)), largo = n * paso, t = azar(6, 14);
-    const letras = Array.from({ length: n }, () => elegir(CARACTERES)).join("");
-    const ys = Array.from({ length: n }, (_, i) => i * paso - largo).join(" ");
-    columnas += `<text class="cae" x="${Array(n).fill(x).join(" ")}" y="${ys}" fill="url(#${colores.pop() === LIMA ? "lima" : "menta"})" opacity="${azar(.65, 1).toFixed(2)}" style="animation-duration:${t.toFixed(1)}s;animation-delay:-${azar(0, t).toFixed(1)}s">${letras}</text>\n`;
+    const n = Math.round(azar(6, 13)), largo = n * paso, clase = Math.floor(Math.random() * 3);
+    const color = colores.pop(), brillo = azar(.65, 1);
+    let capas = "";
+    for (let grupo = 0; grupo < 3; grupo++) {
+      const filas = Array.from({ length: n }, (_, i) => i).filter(i => i % 3 === grupo);
+      for (let v = 0; v < 3; v++) {
+        const letras = filas.map(i => {
+          const [tono, alfa] = estela(color, i, n);
+          return `<tspan x="0" y="${i * paso - largo}" fill="${tono}" fill-opacity="${(alfa * brillo).toFixed(2)}">${elegir(CARACTERES)}</tspan>`;
+        }).join("");
+        capas += `<text class="v k${clase}${grupo}${v}${v ? "" : " a"}">${letras}</text>`;
+      }
+    }
+    columnas += `<g transform="translate(${x})"><g class="cae">${capas}${caida(flujo, VELOCIDADES[clase] * azar(.94, 1.06), alto + largo + tam)}</g></g>\n`;
   }
   return `<defs>
 <pattern id="fina" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#98FFB0" stroke-opacity=".05"/></pattern>
-<linearGradient id="menta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8258" stop-opacity="0"/><stop offset=".45" stop-color="#2E8258" stop-opacity=".9"/><stop offset=".85" stop-color="#98FFB0" stop-opacity=".8"/><stop offset=".93" stop-color="#E6FFEC"/></linearGradient>
-<linearGradient id="lima" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EA02D" stop-opacity="0"/><stop offset=".45" stop-color="#6EA02D" stop-opacity=".9"/><stop offset=".85" stop-color="#CBFF61" stop-opacity=".8"/><stop offset=".93" stop-color="#F0FFC8"/></linearGradient>
 </defs>
 <style>
-.cae{font:${tam}px "Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Hiragino Sans","MS Gothic",sans-serif;text-anchor:middle;animation:caer linear infinite}
-@keyframes caer{to{transform:translateY(${alto + 13 * paso + tam}px)}}
-@media (prefers-reduced-motion:reduce){.cae{animation:none;transform:translateY(${alto}px)}}
+.cae{font:${tam}px "Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Hiragino Sans","MS Gothic",sans-serif;text-anchor:middle}
+.v{visibility:hidden;animation:${flujo.total.toFixed(4)}s step-end infinite}
+.a{visibility:visible}
+${cambios(flujo)}@media (prefers-reduced-motion:reduce){.v{animation:none}.cae{transform:translateY(${alto}px)}}
 </style>
 <rect width="${ancho}" height="${alto}" fill="#0D1117"/>
 <rect width="${ancho}" height="${alto}" fill="url(#fina)"/>
@@ -205,7 +289,7 @@ function numeros(serie, latidos) {
 }
 
 function banner(serie) {
-  return svg(1200, 300, `${fondo(1200, 300)}<defs>
+  return svg(1200, 300, `${fondo(1200, 300, serie)}<defs>
 <radialGradient id="velo"><stop offset=".35" stop-color="#0D1117" stop-opacity=".8"/><stop offset="1" stop-color="#0D1117" stop-opacity="0"/></radialGradient>
 ${degradado("nombre", 163, 1037)}
 <filter id="glow" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="a"/></feMerge></filter>
@@ -226,8 +310,8 @@ ${numeros(serie, 5)}
 }
 
 function pie(serie) {
-  return svg(1200, 120, `${fondo(1200, 120)}<rect width="1200" height="120" fill="#0D1117" fill-opacity=".55"/>
+  return svg(1200, 120, `${fondo(1200, 120, serie)}<rect width="1200" height="120" fill="#0D1117" fill-opacity=".55"/>
 ${ecg(serie, 5, 76, .6)}`);
 }
 
-if (typeof module !== "undefined") module.exports = { bpmAleatorio, serieAleatoria, ritmo, banner, pie, texto };
+if (typeof module !== "undefined") module.exports = { bpmAleatorio, serieAleatoria, ritmo, fluidez, corriente, banner, pie, texto };

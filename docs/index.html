@@ -64,7 +64,7 @@ document.getElementById("bpm").textContent = bpm + " bpm";
 document.getElementById("corazon").innerHTML = corazon("late");
 document.documentElement.style.setProperty("--d", desfase(bpm, 0.8) + "s");
 const latidos = Math.max(2, Math.round(innerWidth / 240));
-document.getElementById("fondo").innerHTML = svg(1200, 400, fondo(1200, 400), "xMidYMid slice");
+document.getElementById("fondo").innerHTML = svg(1200, 400, fondo(1200, 400, [bpm]), "xMidYMid slice");
 document.getElementById("ecg").innerHTML = svg(latidos * 240, 130, ecg([bpm], latidos, 82, 0.8));
 
 const abierto = { boton: null, marco: null };
