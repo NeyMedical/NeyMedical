@@ -5,8 +5,8 @@ const CARACTERES = [..."心脈血命医学骨脳肺胎母子生体夜雨光音�
 
 const ESTRELLAS = [..."✦✧✦✧⋆✩✫✬✭✮✯✶✷✸✹✺⊹"];
 const PUNTOS = [..."·•∘○◦°˚"];
-const MENTA = "#7DFFA0";
-const LIMA = "#BEFF2E";
+const MENTA = "#98FFB0";
+const LIMA = "#CBFF61";
 const FRASES = ["Estudiante de Medicina", "Ginecología · Genética Médica · Traumatología", "Inglés B2 · TOEFL ITP", "Potencial de Aprendizaje y Rendimiento Elevados", "Multi Hobbies"];
 
 const elegir = lista => lista[Math.floor(Math.random() * lista.length)];
@@ -85,7 +85,7 @@ function ecg(serie, latidos, y, escala) {
 </style>
 <path class="linea" d="${d}"/>
 ${[[620, 2.5, .15], [500, 2.5, .2], [380, 2.5, .3], [260, 3, .45], [140, 3, .8], [30, 9, .22]].map(c => capa(...c)).join("\n")}
-${capa(16, 14, .22, "#BEFF2E")}
+${capa(16, 14, .22, "#CBFF61")}
 ${capa(12, 4, 1, "#FFF4D1")}
 `;
 }
@@ -101,9 +101,9 @@ function fondo(ancho, alto) {
     columnas += `<text class="cae" x="${Array(n).fill(x).join(" ")}" y="${ys}" fill="url(#${colores.pop() === LIMA ? "lima" : "menta"})" opacity="${azar(.65, 1).toFixed(2)}" style="animation-duration:${t.toFixed(1)}s;animation-delay:-${azar(0, t).toFixed(1)}s">${letras}</text>\n`;
   }
   return `<defs>
-<pattern id="fina" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7DFFA0" stroke-opacity=".05"/></pattern>
-<linearGradient id="menta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E7A4C" stop-opacity="0"/><stop offset=".45" stop-color="#1E7A4C" stop-opacity=".9"/><stop offset=".85" stop-color="#7DFFA0" stop-opacity=".8"/><stop offset=".93" stop-color="#DCFFE6"/></linearGradient>
-<linearGradient id="lima" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C9A12" stop-opacity="0"/><stop offset=".45" stop-color="#5C9A12" stop-opacity=".9"/><stop offset=".85" stop-color="#BEFF2E" stop-opacity=".8"/><stop offset=".93" stop-color="#E9FFB0"/></linearGradient>
+<pattern id="fina" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#98FFB0" stroke-opacity=".05"/></pattern>
+<linearGradient id="menta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8258" stop-opacity="0"/><stop offset=".45" stop-color="#2E8258" stop-opacity=".9"/><stop offset=".85" stop-color="#98FFB0" stop-opacity=".8"/><stop offset=".93" stop-color="#E6FFEC"/></linearGradient>
+<linearGradient id="lima" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EA02D" stop-opacity="0"/><stop offset=".45" stop-color="#6EA02D" stop-opacity=".9"/><stop offset=".85" stop-color="#CBFF61" stop-opacity=".8"/><stop offset=".93" stop-color="#F0FFC8"/></linearGradient>
 </defs>
 <style>
 .cae{font:${tam}px "Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Hiragino Sans","MS Gothic",sans-serif;text-anchor:middle;animation:caer linear infinite}

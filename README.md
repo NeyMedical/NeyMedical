@@ -8,10 +8,10 @@
 
 <br>
 
-[![ORCID](https://img.shields.io/badge/ORCID-0D1117?style=for-the-badge&logo=orcid&logoColor=7DFFA0)](https://orcid.org/0009-0008-9461-6282)
-[![Covers](https://img.shields.io/badge/Covers-0D1117?style=for-the-badge&logo=googledrive&logoColor=BEFF2E)](https://neymedical.github.io/NeyMedical/)
-[![Instagram](https://img.shields.io/badge/Arte-0D1117?style=for-the-badge&logo=instagram&logoColor=7DFFA0)](https://www.instagram.com/hiroshi_joestar/)
-[![Email](https://img.shields.io/badge/Contacto-0D1117?style=for-the-badge&logo=gmail&logoColor=BEFF2E)](mailto:victorhugojesusneyravalencia@gmail.com)
+[![ORCID](https://img.shields.io/badge/ORCID-0D1117?style=for-the-badge&logo=orcid&logoColor=98FFB0)](https://orcid.org/0009-0008-9461-6282)
+[![Covers](https://img.shields.io/badge/Covers-0D1117?style=for-the-badge&logo=googledrive&logoColor=CBFF61)](https://neymedical.github.io/NeyMedical/)
+[![Instagram](https://img.shields.io/badge/Arte-0D1117?style=for-the-badge&logo=instagram&logoColor=98FFB0)](https://www.instagram.com/hiroshi_joestar/)
+[![Email](https://img.shields.io/badge/Contacto-0D1117?style=for-the-badge&logo=gmail&logoColor=CBFF61)](mailto:victorhugojesusneyravalencia@gmail.com)
 
 </div>
 
@@ -65,11 +65,11 @@ Fuera de la carrera hago covers de canciones de Vocaloid con un voicebank creado
 
 <div align="center">
 
-![PubMed](https://img.shields.io/badge/PubMed-0D1117?style=flat-square&logo=pubmed&logoColor=7DFFA0)
-![SciELO](https://img.shields.io/badge/SciELO-0D1117?style=flat-square&logoColor=BEFF2E)
-![Elsevier](https://img.shields.io/badge/Elsevier-0D1117?style=flat-square&logo=elsevier&logoColor=BEFF2E)
-![Redalyc](https://img.shields.io/badge/Redalyc-0D1117?style=flat-square&logoColor=BEFF2E)
-![OpenUtau](https://img.shields.io/badge/OpenUtau-0D1117?style=flat-square&logoColor=7DFFA0)
+![PubMed](https://img.shields.io/badge/PubMed-0D1117?style=flat-square&logo=pubmed&logoColor=98FFB0)
+![SciELO](https://img.shields.io/badge/SciELO-0D1117?style=flat-square&logoColor=CBFF61)
+![Elsevier](https://img.shields.io/badge/Elsevier-0D1117?style=flat-square&logo=elsevier&logoColor=CBFF61)
+![Redalyc](https://img.shields.io/badge/Redalyc-0D1117?style=flat-square&logoColor=CBFF61)
+![OpenUtau](https://img.shields.io/badge/OpenUtau-0D1117?style=flat-square&logoColor=98FFB0)
 
 </div>
 
@@ -77,7 +77,7 @@ Fuera de la carrera hago covers de canciones de Vocaloid con un voicebank creado
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com?user=NeyMedical&background=0D1117&ring=7DFFA0&fire=BEFF2E&currStreakNum=FFF4D1&sideNums=FFF4D1&currStreakLabel=7DFFA0&sideLabels=BEFF2E&dates=8B949E&hide_border=true&locale=es" alt="Racha de contribuciones" />
+<img src="https://streak-stats.demolab.com?user=NeyMedical&background=0D1117&ring=98FFB0&fire=CBFF61&currStreakNum=FFF4D1&sideNums=FFF4D1&currStreakLabel=98FFB0&sideLabels=CBFF61&dates=8B949E&hide_border=true&locale=es" alt="Racha de contribuciones" />
 
 <br><br>
 
