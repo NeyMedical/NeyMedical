@@ -3,93 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Víctor Hugo Jesús Neyra Valencia</title>
-<meta name="description" content="Estudiante de Medicina en la Universidad Científica del Sur. Covers de Hiroshi Kiseki.">
+<title>Covers de Hiroshi Kiseki · Víctor Hugo Jesús Neyra Valencia</title>
+<meta name="description" content="Covers de Hiroshi Kiseki, hechos en OpenUtau con un voicebank creado a partir de la voz de Víctor Hugo Jesús Neyra Valencia: Psi, Misfortune y Ni soku ho kou.">
+<meta name="theme-color" content="#0D1117">
+<link rel="canonical" href="https://neymedical.github.io/NeyMedical/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://neymedical.github.io/NeyMedical/">
+<meta property="og:title" content="Covers de Hiroshi Kiseki">
+<meta property="og:description" content="Hechos en OpenUtau con un voicebank creado a partir de mi voz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 28 28'%3E%3ClinearGradient id='t'%3E%3Cstop offset='.1' stop-color='%2398FFB0'/%3E%3Cstop offset='.9' stop-color='%23CBFF61'/%3E%3C/linearGradient%3E%3Cmask id='c' maskUnits='userSpaceOnUse' x='-15' y='-15' width='30' height='30'%3E%3Cpath d='M0 12.4C-3.4 9.3-13.2 3.7-13.2-4.3C-13.2-8.7-10-11.8-6.4-11.8C-3.6-11.8-1.2-10.2 0-7.5C1.2-10.2 3.6-11.8 6.4-11.8C10-11.8 13.2-8.7 13.2-4.3C13.2 3.7 3.4 9.3 0 12.4Z' fill='%23fff'/%3E%3Cpath d='M-15 .4H-7.6L-6-2L-4.4 .4H-3.1L-1.8 3L.5-5.8L3 7L4.5 .4H6.2L7.8-2L9.4 .4H15' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/mask%3E%3Cpath d='M0 12.4C-3.4 9.3-13.2 3.7-13.2-4.3C-13.2-8.7-10-11.8-6.4-11.8C-3.6-11.8-1.2-10.2 0-7.5C1.2-10.2 3.6-11.8 6.4-11.8C10-11.8 13.2-8.7 13.2-4.3C13.2 3.7 3.4 9.3 0 12.4Z' fill='url(%23t)' mask='url(%23c)'/%3E%3C/svg%3E">
 <style>
+:root{
+  --noche:#0D1117;
+  --crema:#FFF4D1;
+  --crema-2:#C3CCBE;
+  --menta:#98FFB0;
+  --lima:#CBFF61;
+  --linea:#21463A;
+  --pulso:linear-gradient(90deg,var(--menta) 10%,var(--lima) 90%);
+  --margen:clamp(20px,5vw,72px);
+  --curva:cubic-bezier(.22,1,.36,1);
+  --rotulo:Bahnschrift,"DIN Condensed","Roboto Condensed",sans-serif-condensed,"Arial Narrow",sans-serif;
+  --lectura:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --monitor:"JetBrains Mono",Consolas,Menlo,monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#0D1117;color:#FFF4D1;font:16px/1.6 system-ui,"Segoe UI",sans-serif}
-main,header .datos{max-width:820px;margin:0 auto;padding:0 20px}
-header{position:relative;overflow:hidden;border-bottom:1px solid #21463A}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--crema);font:1.0625rem/1.6 var(--lectura)}
+h1,h2,p{margin:0}
+a{color:inherit;text-decoration-color:var(--menta);text-decoration-thickness:2px;text-underline-offset:6px}
+a:hover{color:var(--lima);text-decoration-color:var(--lima)}
+:focus-visible{outline:3px solid var(--crema);outline-offset:5px}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;z-index:3;top:12px;left:var(--margen);padding:8px 14px;background:var(--noche);transform:translateY(-200%)}
+.saltar:focus{transform:none}
+
+.portada{position:relative;display:flex;flex-direction:column;min-height:min(82svh,820px);overflow:hidden}
 #fondo,#fondo::after{position:absolute;inset:0}
-#fondo::after{content:"";background:linear-gradient(90deg,#0D1117e6 35%,#0D111766)}
-#fondo svg{display:block;width:100%;height:100%}
-header .datos,#ecg{position:relative}
-header .datos{padding-top:40px;padding-bottom:20px}
-h1{margin:0;font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.2;color:#F4FFF5;position:relative;isolation:isolate;width:fit-content}
-h1::before{content:attr(data-nombre);content:attr(data-nombre) / "";position:absolute;inset:0;z-index:-1;color:transparent;background:linear-gradient(90deg,#98FFB0 10%,#CBFF61 90%);-webkit-background-clip:text;background-clip:text;filter:blur(7px) brightness(1.2)}
-h1::after{content:"";position:absolute;inset:-6px -14px;z-index:-2;background:linear-gradient(90deg,#98FFB0,#CBFF61);opacity:.16;filter:blur(18px)}
-header p{margin:8px 0 0}
-.pulso{display:flex;align-items:center;gap:12px;margin-top:20px;font:700 1.5rem "JetBrains Mono",Consolas,monospace}
-.pulso svg{width:42px;height:42px;overflow:visible}
-.pulso .late{animation:latido var(--t,.8s) ease-out var(--d,0s) infinite}
-@keyframes latido{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.28)}24%{transform:scale(1.05)}32%{transform:scale(1.15)}}
-#ecg svg{display:block;width:100%;height:auto}
-h2{margin:40px 0 4px;color:#F4FFF5}
-main>p{margin:0 0 20px;color:#B9C4B8}
-article{padding:20px 0;border-top:1px solid #21463A;scroll-margin-top:16px}
-article h3{margin:0;font-size:1.15rem}
-article p{margin:0 0 12px;color:#B9C4B8}
-button{font:inherit;font-weight:600;color:#0D1117;background:#98FFB0;border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
-button:hover{background:#CBFF61}
-a{color:#98FFB0}
-:focus-visible{outline:2px solid #F4FFF5;outline-offset:3px}
-iframe{display:block;width:100%;height:180px;border:0;border-radius:6px;background:#161B22}
-footer{max-width:820px;margin:20px auto 0;padding:20px;border-top:1px solid #21463A}
-@media (prefers-reduced-motion:reduce){.pulso .late{animation:none}}
+#fondo,.lluvia{background:repeating-linear-gradient(0deg,#98FFB00a 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#98FFB00a 0 1px,transparent 1px 28px)}
+#fondo::after{content:"";bottom:-2px;background:linear-gradient(0deg,var(--noche) 3%,#0D111700 34%),linear-gradient(90deg,#0D1117f2 24%,#0D11178c 62%,#0D111759)}
+#fondo canvas{display:block;width:100%;height:100%}
+.barra,.presentacion,.trazado{position:relative}
+.barra{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding:24px var(--margen) 0}
+.barra p{font-weight:600}
+.presentacion{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px clamp(32px,6vw,96px);padding:40px var(--margen) 16px}
+h1{font:400 clamp(1.5rem,2.6vw,2.4rem)/1 var(--rotulo)}
+h1 span{display:block;width:fit-content;margin:.06em 0 0 -.03em;font-size:clamp(4.4rem,11.5vw,10.5rem);font-weight:700;font-stretch:75%;line-height:.86;letter-spacing:-.015em;color:transparent;background:var(--pulso);-webkit-background-clip:text;background-clip:text}
+h1 span b{display:block;font-weight:inherit}
+.presentacion>div:first-child p{max-width:34ch;margin-top:28px;font-size:clamp(1.0625rem,1.5vw,1.3rem);line-height:1.5}
+.pulso{display:grid;justify-items:center;gap:18px;font-family:var(--monitor)}
+#corazon{width:clamp(180px,21vw,310px);aspect-ratio:1;overflow:visible;filter:drop-shadow(0 0 26px #98FFB02e);will-change:transform}
+#bpm{text-shadow:0 0 6px var(--noche),0 0 14px var(--noche);font-size:clamp(1.5rem,2.2vw,2rem);font-weight:700;line-height:1}
+.trazado canvas{display:block;width:100%;height:auto}
+
+.tema{position:relative;isolation:isolate;scroll-margin-top:20px}
+.lluvia{display:none;position:absolute;z-index:-1;inset:0;overflow:hidden}
+.lluvia canvas{display:block;width:100%;height:100%;opacity:.22;will-change:opacity}
+.abierto .lluvia{display:block}
+.lluvia::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0D1117d9 20%,#0D111700 75%),linear-gradient(90deg,#0D1117f2 24%,#0D111700 75%)}
+.ritmo,.tiempo,.volumen,.opciones{text-shadow:0 0 6px var(--noche),0 0 12px var(--noche)}
+.fila{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 40px;padding:clamp(28px,4vw,52px) var(--margen) clamp(24px,3.4vw,44px)}
+h2{width:fit-content;font:700 clamp(3.1rem,9vw,8rem)/.9 var(--rotulo);font-stretch:75%;letter-spacing:-.01em;text-wrap:balance;background:var(--pulso);-webkit-background-clip:text;background-clip:text;transition:color .3s,transform .5s var(--curva)}
+.fila p{margin-top:12px;color:var(--crema-2)}
+.fila button{display:flex;align-items:center;gap:16px;padding:0;border:0;background:none;color:var(--crema);font:600 1.0625rem/1 var(--lectura);cursor:pointer}
+.fila button::after{content:"";position:absolute;inset:0}
+.fila button:focus-visible{outline:0}
+.fila button:focus-visible::after{outline:3px solid var(--crema);outline-offset:-6px}
+.fila button svg{width:68px;height:68px;fill:var(--menta);transition:fill .3s}
+.fila button path{fill:var(--noche)}
+.pausar,.sonando .escuchar{display:none}
+.sonando .pausar{display:inline}
+.sin-ritmo .fila button{display:none}
+.fila button>span{min-width:3.95em;text-align:left}
+.abierto h2{color:transparent}
+.fila:has(:focus-visible) button svg{fill:var(--lima)}
+@media (hover:hover){
+  .fila:hover h2{color:transparent;transform:translateX(10px)}
+  .fila:hover button svg{fill:var(--lima)}
+}
+.reproductor{padding:0 var(--margen)}
+.reproductor iframe{display:block;width:100%;max-width:860px;height:216px;border:0;background:#161B22}
+.mando{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px 28px;padding:6px 0}
+.ritmo{display:flex;align-items:center;gap:16px;font:700 1.25rem/1 var(--monitor)}
+.pequeno{width:76px;height:76px;overflow:visible;will-change:transform}
+.tiempo{min-width:7.5em;font:1rem/1 var(--monitor)}
+.volumen{display:flex;align-items:center;gap:12px;color:var(--crema-2)}
+.volumen input{width:96px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:linear-gradient(90deg,var(--menta),var(--lima)) 0/var(--p,0%) 4px no-repeat,linear-gradient(var(--linea),var(--linea)) 0/100% 4px no-repeat;background-position:0 50%;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border:0;border-radius:50%;background:var(--crema)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--crema)}
+.opciones{display:flex;gap:28px;margin:10px 0 6px;color:var(--crema-2)}
+.opciones button{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:var(--menta);text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer}
+.opciones button:hover{color:var(--lima)}
+.senal{height:2px;background:var(--pulso);opacity:.32}
+.senal canvas{display:block;width:100%;height:auto}
+.abierto .senal{height:auto;background:none;opacity:1}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px 48px;padding:clamp(48px,7vw,96px) var(--margen) 48px}
+footer strong{display:block;margin-bottom:8px;color:var(--crema);font:700 clamp(1.7rem,3.2vw,2.8rem)/1.05 var(--rotulo)}
+footer p{color:var(--crema-2)}
+
+@media (max-width:760px){
+  .portada{min-height:0}
+  .presentacion{grid-template-columns:1fr;gap:32px;padding-top:56px}
+  h1 span{font-size:clamp(4.6rem,25vw,9rem)}
+  .pulso{grid-template-columns:auto auto;justify-content:start;align-items:center;gap:22px}
+  #corazon{width:92px}
+  #bpm{font-size:1.75rem}
+  .fila{gap:16px}
+  .mando{grid-template-columns:minmax(0,1fr) auto}
+  .avance{grid-column:1/-1;grid-row:2}
+  .tiempo{min-width:0}
+  .volumen{display:none}
+  .pequeno{width:60px;height:60px}
+  h2{font-size:clamp(2.9rem,14.5vw,6rem)}
+  .fila button svg{width:56px;height:56px}
+  .fila button>span{position:absolute;min-width:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (prefers-reduced-motion:reduce){
+  h2,.fila button svg{transition:none}
+  .fila:hover h2{transform:none}
+}
 </style>
 </head>
 <body>
-<header>
+<a class="saltar" href="#covers">Ir a los covers</a>
+<header class="portada">
 <div id="fondo" aria-hidden="true"></div>
-<div class="datos">
-<h1 data-nombre="Víctor Hugo Jesús Neyra Valencia">Víctor Hugo Jesús Neyra Valencia</h1>
-<p>Estudiante de Medicina, Universidad Científica del Sur</p>
+<div class="barra">
+<p>Víctor Hugo Jesús Neyra Valencia</p>
+<a href="https://github.com/NeyMedical">Mi perfil de GitHub</a>
+</div>
+<div class="presentacion">
+<div>
+<h1>Covers de <span><b>Hiroshi</b> <b>Kiseki</b></span></h1>
+<p>Hechos en OpenUtau con un voicebank creado a partir de mi voz.</p>
+</div>
 <div class="pulso"><svg id="corazon" viewBox="-14 -14 28 28" aria-hidden="true"></svg><span id="bpm"></span></div>
 </div>
-<div id="ecg" aria-hidden="true"></div>
+<div class="trazado" id="ecg" aria-hidden="true"></div>
 </header>
-<main>
-<h2>Covers de Hiroshi Kiseki</h2>
-<p>Hechos en OpenUtau con un voicebank creado a partir de mi voz.</p>
-<article id="psi" data-drive="1GN7RR_hLztBcpZWgmHpnEyfsI_M-mljp"><h3>Psi</h3><p>Original de r-906</p><button>Escuchar Psi</button></article>
-<article id="misfortune" data-drive="1XVsQdCM8m7XPkWjqdnoG1Af09ORKgouE"><h3>Misfortune</h3><p>Original de x-kai</p><button>Escuchar Misfortune</button></article>
-<article id="ni-soku-ho-kou" data-drive="1aW94yG6L44ePeHxhlkTsIZcULc9VcnQo"><h3>Ni soku ho kou</h3><p>Original de DECO*27</p><button>Escuchar Ni soku ho kou</button></article>
+<main id="covers" tabindex="-1">
+<article class="tema" id="psi" data-drive="1GN7RR_hLztBcpZWgmHpnEyfsI_M-mljp">
+<div class="fila">
+<div><h2>Psi</h2><p>Original de r-906</p></div>
+</div>
+</article>
+<article class="tema" id="misfortune" data-drive="1XVsQdCM8m7XPkWjqdnoG1Af09ORKgouE">
+<div class="fila">
+<div><h2>Misfortune</h2><p>Original de x-kai</p></div>
+</div>
+</article>
+<article class="tema" id="ni-soku-ho-kou" data-drive="1aW94yG6L44ePeHxhlkTsIZcULc9VcnQo">
+<div class="fila">
+<div><h2>Ni soku ho kou</h2><p>Original de DECO*27</p></div>
+</div>
+</article>
 </main>
-<footer><a href="https://github.com/NeyMedical">Volver a mi perfil de GitHub</a></footer>
+<footer>
+<p><strong>Víctor Hugo Jesús Neyra Valencia</strong>Estudiante de Medicina, Universidad Científica del Sur</p>
+<a href="https://github.com/NeyMedical">Volver a mi perfil de GitHub</a>
+</footer>
 <script src="ecg.js"></script>
-<script>
-const bpm = bpmAleatorio();
-document.documentElement.style.setProperty("--t", 60 / bpm + "s");
-document.getElementById("bpm").textContent = bpm + " bpm";
-document.getElementById("corazon").innerHTML = corazon("late");
-document.documentElement.style.setProperty("--d", desfase(bpm, 0.8) + "s");
-const latidos = Math.max(2, Math.round(innerWidth / 240));
-document.getElementById("fondo").innerHTML = svg(1200, 400, fondo(1200, 400, [bpm]), "xMidYMid slice");
-document.getElementById("ecg").innerHTML = svg(latidos * 240, 130, ecg([bpm], latidos, 82, 0.8));
-
-const abierto = { boton: null, marco: null };
-function abrir(tema) {
-  const boton = tema.querySelector("button");
-  if (!boton) return;
-  if (abierto.marco) abierto.marco.replaceWith(abierto.boton);
-  const marco = document.createElement("iframe");
-  marco.src = `https://drive.google.com/file/d/${tema.dataset.drive}/preview`;
-  marco.title = "Reproductor de " + tema.querySelector("h3").textContent;
-  marco.allow = "autoplay";
-  boton.replaceWith(marco);
-  Object.assign(abierto, { boton, marco });
-}
-document.querySelectorAll("article button").forEach(b => b.addEventListener("click", () => abrir(b.closest("article"))));
-function desdeEnlace() {
-  const tema = location.hash && document.getElementById(location.hash.slice(1));
-  if (!tema || !tema.dataset.drive) return;
-  abrir(tema);
-  const ir = () => tema.scrollIntoView({ block: "center" });
-  ir();
-  tema.querySelector("iframe").addEventListener("load", ir, { once: true });
-}
-addEventListener("hashchange", desdeEnlace);
-desdeEnlace();
-</script>
+<script src="lienzo.js"></script>
+<script src="pulsos.js"></script>
+<script src="covers.js"></script>
 </body>
 </html>

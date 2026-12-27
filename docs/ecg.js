@@ -1,6 +1,6 @@
 const LATIDO = [[60,0],[70,-10],[82,-14],[94,-8],[102,0],[118,0],[124,10],[134,-78],[144,34],[152,0],[172,0],[184,-14],[200,-20],[216,-12],[226,0],[240,0]];
-const CORAZON = "M0 11C-15 0-13-12-6-12C-3-12-1-10 0-7C1-10 3-12 6-12C13-12 15 0 0 11Z";
-const GRIETA = "M-14 0H-8L-6-2L-4 0H-3L-1.5 3L1-9L3.5 7.5L5 0H7L9-2L11 0H14";
+const CORAZON = "M0 12.4C-3.4 9.3-13.2 3.7-13.2-4.3C-13.2-8.7-10-11.8-6.4-11.8C-3.6-11.8-1.2-10.2 0-7.5C1.2-10.2 3.6-11.8 6.4-11.8C10-11.8 13.2-8.7 13.2-4.3C13.2 3.7 3.4 9.3 0 12.4Z";
+const GRIETA = "M-15 .4H-7.6L-6-2L-4.4 .4H-3.1L-1.8 3L.5-5.8L3 7L4.5 .4H6.2L7.8-2L9.4 .4H15";
 const CARACTERES = [..."心脈血命医学骨脳肺胎母子生体夜雨光音声歌夢風アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモラリルレロワンあいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもらりるれろわん"];
 
 const ESTRELLAS = [..."✦✧✦✧⋆✩✫✬✭✮✯✶✷✸✹✺⊹"];
@@ -217,9 +217,11 @@ function estrellas(ancho, alto) {
 ${cielo}`;
 }
 
-function corazon(clase) {
-  return `<defs>${degradado("tono", -12, 12)}</defs>
-<g class="${clase}"><path d="${CORAZON}" fill="url(#tono)"/><path d="${GRIETA}" fill="none" stroke="#0D1117" stroke-width="2.4" stroke-linejoin="miter"/></g>`;
+function corazon(clase, sufijo = "") {
+  return `<defs>${degradado("tono" + sufijo, -12, 12)}
+<linearGradient id="sombra${sufijo}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0D1117" stop-opacity="0"/><stop offset="1" stop-color="#0D1117" stop-opacity=".38"/></linearGradient>
+<mask id="corte${sufijo}" maskUnits="userSpaceOnUse" x="-15" y="-15" width="30" height="30"><path d="${CORAZON}" fill="#fff"/><path d="${GRIETA}" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="8"/></mask></defs>
+<g class="${clase}"><g mask="url(#corte${sufijo})"><path d="${CORAZON}" fill="url(#tono${sufijo})"/><path d="${CORAZON}" fill="url(#sombra${sufijo})"/><path d="M-10.7-4.6C-10.7-7.3-8.9-9.3-6.5-9.4" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/></g></g>`;
 }
 
 function svg(ancho, alto, contenido, ajuste = "xMidYMid meet") {
